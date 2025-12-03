@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Quote Machine — Styled</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------------------------
+       Modern, accessible dark theme
+       - glass card
+       - soft shadows
+       - clear focus states
+    ---------------------------- */
+    :root{
+      --bg-1: #071226;          /* very dark blue background */
+      --bg-2: #0c1220;          /* slightly lighter overlay */
+      --card: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.06);
+      --text: #E8F0F8;          /* near-white for good contrast */
+      --muted: #9aa7b6;
+      --accent-a: #00c8ff;     /* cyan */
+      --accent-b: #7c5cff;     /* purple */
+      --accent-grad: linear-gradient(90deg,var(--accent-a),var(--accent-b));
+      --radius: 14px;
+      --shadow-lg: 0 12px 40px rgba(3,8,20,0.6);
+      --gap: 16px;
+      color-scheme: dark;
+    }
+
+    /* base */
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;font-size:16px;background:
+      radial-gradient(800px 400px at 10% 10%, rgba(124,92,255,0.06), transparent),
+      radial-gradient(700px 300px at 90% 85%, rgba(0,200,255,0.03), transparent),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      display:flex;align-items:center;justify-content:center;padding:28px;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:820px;
+      display:grid;
+      gap:var(--gap);
+      grid-template-columns: 1fr 340px;
+      align-items:start;
+      padding:22px;
+      box-sizing:border-box;
+    }
+
+    /* left column (main) */
+    .main {
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+    }
+
+    /* header */
+    header.app {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:50px;height:50px;border-radius:12px;
+      background:var(--accent-grad);
+      display:flex;align-items:center;justify-content:center;
+      color:#021018;font-weight:700;font-family:Poppins,Inter;
+      box-shadow: 0 6px 18px rgba(124,92,255,0.12);
+      flex-shrink:0;
+    }
+    h1.title {
+      margin:0;font-family:Poppins,Inter;font-weight:700;
+      font-size:20px;color:var(--text);
+      letter-spacing:0.2px;
+    }
+    p.subtitle { margin:0;color:var(--muted);font-size:13px }
+
+    /* search + category row */
+    .controls {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:6px;
+      flex-wrap:wrap;
+    }
+    .controls input[type="text"],
+    .controls select {
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.02);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+      min-width:180px;
+    }
+    .controls input::placeholder { color: #94a3b8 }
+
+    /* quote card (glass) */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(6px) saturate(1.05);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:active { transform: translateY(2px) scale(.998) }
+    .quote-text {
+      font-size:20px;
+      line-height:1.45;
+      color:var(--text);
+      margin:0 0 12px 0;
+      font-weight:500;
+    }
+    .quote-author {
+      color:var(--muted);
+      font-size:14px;margin:0;
+    }
+
+    /* small meta / chips */
+    .chip-row { display:flex;gap:8px;margin-top:12px;flex-wrap:wrap }
+    .chip {
+      background: rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.03);
+      padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted);
+    }
+
+    /* action row */
+    .actions {
+      display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;
+    }
+    button.btn {
+      padding:12px 14px;border-radius:10px;border:none;font-weight:700;
+      cursor:pointer; font-size:14px; transition:transform .15s ease, box-shadow .15s ease;
+      background:var(--accent-grad); color:#021018;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    button.btn.secondary {
+      background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.05);
+      box-shadow:none;font-weight:600;
+    }
+    button.btn:active { transform:translateY(1px) }
+    button.btn:focus { outline:3px solid rgba(0,200,255,0.12); outline-offset:2px }
+
+    /* right column (sidebar) */
+    aside.side {
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .side .card { padding:18px; }
+    .favorites-list { max-height:360px; overflow:auto; margin-top:8px; padding-right:6px; }
+    .fav-item { padding:10px;border-radius:8px;margin-bottom:8px;background: rgba(255,255,255,0.015); border:1px solid rgba(255,255,255,0.02) }
+    .fav-item .remove { float:right; background:transparent;border:none;color:var(--muted); cursor:pointer }
+
+    /* subtle animation when quote changes */
+    .fade { animation: fadeIn .42s ease; }
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(8px) }
+      to { opacity:1; transform: translateY(0) }
+    }
+
+    /* responsive */
+    @media (max-width:860px){
+      .wrap { grid-template-columns: 1fr; padding:14px; }
+      aside.side { order:2 }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- LEFT: main -->
+    <div class="main">
+      <header class="app">
+        <div class="brand">
+          <div class="logo">QT</div>
+          <div>
+            <h1 class="title">Random Quote Machine</h1>
+            <p class="subtitle">motivational, wisdom, life & happiness — dark theme</p>
+          </div>
+        </div>
+
+        <div style="text-align:right;color:var(--muted);font-size:13px">For school project</div>
+      </header>
+
+      <div class="controls">
+        <input id="searchBox" type="text" placeholder="Search quotes, authors or categories..." oninput="searchQuotes()" />
+        <select id="cat" onchange="showNewQuote()">
+          <option value="motivation">Motivation</option>
+          <option value="success">Success</option>
+          <option value="life">Life</option>
+          <option value="wisdom">Wisdom</option>
+          <option value="happiness">Happiness</option>
+        </select>
+      </div>
+
+      <div id="quoteCard" class="card" aria-live="polite">
+        <p id="quote" class="quote-text">Loading...</p>
+        <p id="author" class="quote-author"></p>
+
+        <div class="chip-row" style="margin-top:14px">
+          <div id="catChip" class="chip">category</div>
+          <div class="chip">Click Next for more</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="nextQuote()">Next Quote</button>
+          <button class="btn secondary" onclick="addFavorite()">Add Favorite</button>
+          <button class="btn secondary" onclick="copyQuote()">Copy</button>
+          <button class="btn secondary" onclick="shareQuote()">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: sidebar -->
+    <aside class="side">
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;color:var(--text)">Favorites</strong>
+        <div id="favList" class="favorites-list">
+          <div style="color:var(--muted);font-size:14px">No favorites yet — add a quote you like.</div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn secondary" onclick="downloadFavorites()">Download</button>
+          <button class="btn secondary" onclick="clearFavorites()">Clear</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <strong style="display:block;margin-bottom:8px;color:var(--text)">Tips</strong>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:14px">
+          <li>Use the search for author or category names.</li>
+          <li>Keyboard accessible: buttons have focus outlines.</li>
+          <li>Quotes change with a smooth fade for nicer feel.</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    /* simple quote data (kept short here; you can paste your larger quotes object) */
+    const quoteCategories = {
+      motivation: [
+        { q: "Dream big. Start small. Act now.", a: "Robin Sharma" },
+        { q: "Believe you can and you're halfway there.", a: "Theodore Roosevelt" },
+        { q: "Don’t stop until you're proud.", a: "Unknown" },
+        { q: "Doubt kills more dreams than failure ever will.", a: "Suzy Kassem" },
+        { q: "The secret of getting ahead is getting started.", a: "Mark Twain" }
+      ],
+      success: [
+        { q: "Success is not final; failure is not fatal: it is the courage to continue that counts.", a: "Winston Churchill" },
+        { q: "You miss 100% of the shots you don't take.", a: "Wayne Gretzky" },
+        { q: "Stay hungry, stay foolish.", a: "Steve Jobs" },
+        { q: "No pressure, no diamonds.", a: "Thomas Carlyle" },
+        { q: "Success is a collection of small efforts repeated day in, day out.", a: "Robert Collier" }
+      ],
+      life: [
+        { q: "Everything has beauty, but not everyone sees it.", a: "Confucius" },
+        { q: "A ship is safe in harbour, but that is not what ships are for.", a: "John A. Shedd" },
+        { q: "What you do today can improve all your tomorrows.", a: "Ralph Marston" },
+        { q: "Happiness depends upon ourselves.", a: "Aristotle" },
+        { q: "Everything starts with a dream.", a: "Unknown" }
+      ],
+      wisdom: [
+        { q: "What we think, we become.", a: "Buddha" },
+        { q: "Turn your wounds into wisdom.", a: "Oprah Winfrey" },
+        { q: "In the middle of difficulty lies opportunity.", a: "Albert Einstein" },
+        { q: "Act as if what you do makes a difference. It does.", a: "William James" },
+        { q: "The best way to predict the future is to create it.", a: "Peter Drucker" }
+      ],
+      happiness: [
+        { q: "Happiness is a direction, not a place.", a: "Sydney J. Harris" },
+        { q: "The purpose of our lives is to be happy.", a: "Dalai Lama" },
+        { q: "Enjoy the little things.", a: "Unknown" },
+        { q: "Smile — it’s free therapy.", a: "Douglas Horton" },
+        { q: "A happy soul is the best shield for a cruel world.", a: "Atticus" }
+      ]
+    };
+
+    // favorites array
+    let favorites = [];
+
+    // helpers
+    function randFrom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    // display
+    function displayQuote(q,category){
+      const quoteEl = document.getElementById('quote');
+      const authorEl = document.getElementById('author');
+      const chip = document.getElementById('catChip');
+
+      // animate replace
+      quoteEl.classList.remove('fade');
+      void quoteEl.offsetWidth;
+      quoteEl.classList.add('fade');
+
+      quoteEl.textContent = q.q;
+      authorEl.textContent = "— " + q.a;
+      chip.textContent = category;
+    }
+
+    function nextQuote(){
+      const cat = document.getElementById('cat').value;
+      const q = randFrom(quoteCategories[cat]);
+      displayQuote(q, cat);
+    }
+
+    function addFavorite(){
+      const q = document.getElementById('quote').textContent;
+      const a = document.getElementById('author').textContent;
+      const text = q + " " + a;
+      if (!favorites.includes(text)){
+        favorites.unshift(text); // newest first
+        renderFavorites();
+      }
+    }
+
+    function renderFavorites(){
+      const list = document.getElementById('favList');
+      list.innerHTML = '';
+      if (favorites.length === 0){
+        list.innerHTML = '<div style="color:var(--muted)">No favorites yet — add one.</div>';
+        return;
+      }
+      favorites.forEach((f, i) => {
+        const div = document.createElement('div');
+        div.className = 'fav-item';
+        div.innerHTML = `<div style="font-size:14px;color:var(--text)">${f}</div>
+                         <button class="remove" onclick="removeFavorite(${i})" title="remove">✕</button>`;
+        list.appendChild(div);
+      });
+    }
+
+    function removeFavorite(i){
+      favorites.splice(i,1);
+      renderFavorites();
+    }
+
+    function clearFavorites(){
+      if (!confirm('Clear all favorites?')) return;
+      favorites = [];
+      renderFavorites();
+    }
+
+    function downloadFavorites(){
+      if (favorites.length === 0) { alert('No favorites to download'); return; }
+      const blob = new Blob([favorites.join('\n\n')], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'favorites.txt';
+      a.click();
+    }
+
+    function copyQuote(){
+      const q = document.getElementById('quote').textContent;
+      const a = document.getElementById('author').textContent;
+      navigator.clipboard.writeText(q + ' ' + a).then(() => {
+        // small visual feedback (temporary)
+        const btn = document.querySelector('.btn.secondary');
+        btn.textContent = 'Copied';
+        setTimeout(()=> btn.textContent = 'Add Favorite', 900);
+      });
+    }
+
+    async function shareQuote(){
+      const q = document.getElementById('quote').textContent;
+      const a = document.getElementById('author').textContent;
+      try {
+        await navigator.share({ text: q + ' ' + a });
+      } catch(e){
+        alert('Share not supported on this device');
+      }
+    }
+
+    // search across categories, authors & quote text
+    function searchQuotes(){
+      const txt = document.getElementById('searchBox').value.trim().toLowerCase();
+      if (!txt){
+        nextQuote();
+        return;
+      }
+      const matches = [];
+      for (const c in quoteCategories){
+        quoteCategories[c].forEach(q => {
+          if (q.q.toLowerCase().includes(txt) || q.a.toLowerCase().includes(txt) || c.includes(txt)){
+            matches.push({ q, c });
+          }
+        });
+      }
+      if (matches.length > 0){
+        const pick = matches[Math.floor(Math.random() * matches.length)];
+        displayQuote(pick.q, pick.c);
+      } else {
+        document.getElementById('quote').textContent = 'No matches found.';
+        document.getElementById('author').textContent = '';
+        document.getElementById('catChip').textContent = '—';
+      }
+    }
+
+    // init
+    nextQuote();
+    renderFavorites();
+  </script>
+</body>
+</html>
